@@ -40,6 +40,8 @@ def pronunciar(s):
     s = re.sub(r'\b\d+\b', lambda m: NUM[m[0]], s)
     for l, n in (('J', 'jota'), ('B', 'be'), ('G', 'ge')):
         s = re.sub(rf'\b{l}\b', n, s)
+    # el modelo confunde sureste con suroeste y se come «sal»
+    s = s.replace('sureste', 'sudeste').replace('suroeste', 'sudoeste').replace('sal y', 'sal, y')
     s = re.sub(r'xc(?=[eiéí])', 'x', s)  # seseo mexicano
     s = re.sub(r's?c(?=[eiéí])|z', 's', s)
     return re.sub(r'C(?=[eiéí])|Z', 'S', s)
@@ -66,7 +68,7 @@ def main():
             continue
         tramos = []
         for parrafo in t.split('\n'):
-            for frase in re.split(r'(?<=[.?!:])\s+', parrafo):
+            for frase in re.split(r'(?<=[.?!:])(?<!Ara:)\s+', parrafo):
                 g = so.GenerationConfig(); g.sid = 6; g.speed = 0.95; g.num_steps = 8; g.extra = {'lang': 'es'}
                 frase = pronunciar(frase); frase += '' if re.search(r'[.?!:»]$', frase) else '.'
                 x = np.array(voz.generate(frase, g).samples); v = np.flatnonzero(np.abs(x) > 0.008)
