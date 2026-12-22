@@ -4,7 +4,7 @@ Recorrido tridimensional por el simbolismo de los tres primeros grados del Rito 
 
 Se abre `index.html` en el navegador; no requiere instalación ni internet.
 
-- `contenido.js`: textos, cámaras, rótulos, preguntas y fuentes. Aquí se adapta a la liturgia de cada Gran Logia.
+- `contenido.js`: textos, cámaras, rótulos, preguntas y fuentes. Siguen la liturgia de la Gran Logia Unida Mexicana, Gran Oriente de Veracruz; aquí se adaptan a otra.
 - `templo.js`: modelo 3D y animaciones.
 - `app.js` e `index.html`: interfaz.
 - `vendor/` y `fuentes/`: Three.js r160 (MIT) y tipografías (OFL), con sus licencias.
