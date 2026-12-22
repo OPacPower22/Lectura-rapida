@@ -1,0 +1,12 @@
+# Templo de instrucción
+
+Recorrido tridimensional por el simbolismo de los tres primeros grados del Rito Escocés Antiguo y Aceptado, pensado para hermanos mayores. Es independiente de Lectura Rápida.
+
+Se abre `index.html` en el navegador; no requiere instalación ni internet.
+
+- `contenido.js`: textos, cámaras, rótulos, preguntas y fuentes. Aquí se adapta a la liturgia de cada Gran Logia.
+- `templo.js`: modelo 3D y animaciones.
+- `app.js` e `index.html`: interfaz.
+- `vendor/` y `fuentes/`: Three.js r160 (MIT) y tipografías (OFL), con sus licencias.
+
+No contiene palabras, signos, toques, marchas ni baterías. La pregunta de acceso a 2.º y 3.er grado es solo un aviso: no protege el contenido.

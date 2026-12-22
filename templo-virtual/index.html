@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templo de instrucción masónica</title>
+<meta name="claude:search" content="Recorrido virtual en 3D por un templo masónico del Rito Escocés Antiguo y Aceptado, según liturgias mexicanas. Se elige grado (Aprendiz, Compañero o Maestro) y se avanza por estaciones con explicación, voz, animaciones y un repaso de preguntas. Letra grande y botones amplios para personas mayores. Logia virtual, instrucción simbólica, museo 3D.">
+<style>
+@font-face{font-family:Atkinson;src:url(fuentes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Literata;src:url(fuentes/literata-latin-wght-normal.woff2) format('woff2');font-weight:200 900;font-display:swap}
+:root{color-scheme:light;--esc:1;--papel:#fff;--tinta:#111a36;--suave:#46506e;--rojo:#a3142a;--rojo2:#7c0c1e;--azul:#0b1f4f;--cielo:#e4effb;--oro:#f3c84b;--linea:#b9c3d8}
+.g3{--papel:#14151c;--tinta:#f7f6f2;--suave:#cfd3de;--cielo:#262936;--linea:#525a70;--rojo:#c01f38;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:400 calc(20px*var(--esc))/1.5 Atkinson,Verdana,sans-serif;color:var(--tinta);background:#0b1430;overflow:hidden}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:700 1em/1.2 Atkinson,Verdana,sans-serif;color:var(--tinta);background:var(--papel);border:2px solid var(--linea);border-radius:12px;min-height:56px;padding:10px 18px;cursor:pointer}
+button:hover{border-color:currentColor}
+:focus-visible{outline:4px solid #ffbf1f;outline-offset:3px;box-shadow:0 0 0 3px #111a36}
+.pral{background:var(--rojo);border-color:var(--rojo);color:#fff}.pral:hover{background:var(--rojo2);border-color:var(--rojo2)}
+
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(380px,37vw,620px);background:var(--papel);color:var(--tinta)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:var(--azul);color:#fff}
+.g3 header{background:#000}
+header strong{font:700 1.1em/1.1 Literata,Georgia,serif;margin-right:auto;padding-left:6px}
+header button{min-height:50px;padding:8px 15px;font-size:max(17px,.86em);background:transparent;color:#fff;border-color:#8fa3d4}
+header button:hover{background:#ffffff1f}
+#escena{position:relative;overflow:hidden;background:#0b1430}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.rot{position:absolute;left:0;top:0;white-space:nowrap;padding:3px 11px 4px;border-radius:8px;background:#fffffff2;color:#111a36;font-weight:700;font-size:max(15px,.82em);line-height:1.25;pointer-events:none;box-shadow:0 2px 8px #0007;border-bottom:4px solid var(--oro)}
+#mandos{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+#mandos button{width:58px;height:58px;padding:0;background:#fffffff0;color:#111a36;border-color:#111a36;font-size:28px;line-height:1}
+#mandos #centrar{width:auto;padding:0 16px;font-size:max(16px,.8em)}
+#plano{position:absolute;left:12px;bottom:12px;width:104px;background:#fffffff0;border-radius:10px;padding:5px}
+#plano svg{display:block;width:100%}
+#ayuda{position:absolute;left:12px;top:12px;background:#111a36e6;color:#fff;padding:7px 14px;border-radius:9px;font-size:max(15px,.8em)}
+#lleva{position:absolute;right:12px;top:12px;background:var(--oro);color:#231600;padding:7px 14px;border-radius:9px;font-weight:700;font-size:max(16px,.86em)}
+#ficha{display:grid;grid-template-rows:minmax(0,1fr) auto;border-left:1px solid var(--linea)}
+#texto{overflow-y:auto;padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;gap:.85em}
+#texto h2{font-size:1.75em}
+#cuenta{color:var(--suave);font-weight:600;font-size:.9em}
+#avance{flex:none;height:9px;border-radius:9px;background:var(--cielo);overflow:hidden}#avance i{display:block;height:100%;background:var(--rojo);border-radius:9px;transition:width .4s}
+.g3 #avance i{background:var(--oro)}
+.pregunta{background:var(--cielo);border-radius:14px;padding:.85em 1em;margin-top:.25em}.pregunta b{display:block;font-size:.88em;color:var(--suave)}
+#pie{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:12px 16px 16px;border-top:1px solid var(--linea)}
+#pie button{min-height:68px;font-size:1.1em}#pie button:disabled{opacity:.45;cursor:default}
+#voz{grid-column:1/-1;min-height:54px!important;font-size:1em!important}
+#voz[aria-pressed=true]{background:var(--oro);border-color:var(--oro);color:#231600}
+.op{display:block;width:100%;text-align:left;min-height:64px;margin-bottom:10px;font-weight:600}
+.op.bien{background:#0f6b35;border-color:#0f6b35;color:#fff;opacity:1}.op.mal{background:#8d1022;border-color:#8d1022;color:#fff;opacity:1}
+.op:disabled{cursor:default}
+
+#inicio{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#07122fd9 0,#07122f59 42%,#07122fe6 100%)}
+#inicio.solido{background:#0b1f4f}
+#fondo{position:fixed;inset:0;background:#0b1430}
+#inicio>div{margin:auto;width:min(1180px,100%);padding:clamp(20px,4vw,48px);display:grid;gap:clamp(18px,3vh,34px)}
+#inicio h1{font-size:clamp(34px,5.4vw,64px);max-width:16ch;text-shadow:0 2px 18px #000a}
+#inicio .intro{max-width:46ch;font-size:1.12em;text-shadow:0 1px 10px #000c}
+#grados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#grados button{display:grid;gap:6px;text-align:left;padding:22px 24px;min-height:168px;align-content:start;border:0;border-radius:16px;box-shadow:0 8px 30px #0008}
+#grados button:nth-child(1){background:#fff;color:#111a36}#grados button:nth-child(2){background:#2464c4;color:#fff}#grados button:nth-child(3){background:#0a0a0e;color:#fff;box-shadow:0 0 0 2px #cfd4dc,0 8px 30px #0008}
+#grados b{font:700 1.65em/1.1 Literata,Georgia,serif}#grados span{font-weight:500}
+#extra{display:flex;flex-wrap:wrap;gap:12px}#extra button{background:#0b1f4fd9;color:#fff;border-color:#b9c8ec}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:#111a36;font-size:calc(20px*var(--esc))}
+dialog::backdrop{background:#040a1ccc}
+dialog>div{padding:clamp(20px,3.4vw,36px);display:grid;gap:1em}
+dialog h2{font-size:1.55em}dialog h3{font-size:1.15em;margin-top:.4em}
+dialog button{background:#fff;color:#111a36}dialog .pral{background:#a3142a;color:#fff}
+dialog ol,dialog ul{margin:0;padding-left:1.25em;display:grid;gap:.6em}dialog a{color:#0b46a8;font-weight:700;overflow-wrap:anywhere}
+.fila{display:flex;flex-wrap:wrap;gap:12px}.fila button{flex:1 1 200px}
+#lista{list-style:none;padding:0;gap:8px}#lista button{width:100%;text-align:left}#lista [aria-current]{background:#0b1f4f;color:#fff;border-color:#0b1f4f}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px),(orientation:portrait){
+ #app{grid-template:auto minmax(200px,43%) minmax(0,1fr)/minmax(0,1fr)}
+ #ficha{border-left:0;border-top:1px solid var(--linea)}
+ #texto{padding:14px 18px}#texto h2{font-size:1.45em}
+ #pie{padding:9px 12px 12px;gap:8px}#pie button{min-height:60px}
+ header{padding:6px 8px;gap:6px}header strong{width:100%;font-size:1em;padding:2px 4px}header button{flex:1 1 auto;padding:6px 8px;min-height:46px;font-size:clamp(17px,.8em,21px)}
+ #grados{grid-template-columns:minmax(0,1fr)}#grados button{min-height:0;padding:16px 20px}
+ #plano{width:66px;left:8px;bottom:8px}#mandos{right:8px;bottom:8px}#mandos button{width:52px;height:52px}
+ #ayuda{display:none}#lleva{right:8px;top:8px}
+ .grande #app{grid-template-rows:auto minmax(180px,33%) minmax(0,1fr)}.grande #pie button{min-height:52px;font-size:1em}.grande #voz{min-height:46px!important}
+}
+@media(max-height:560px) and (orientation:landscape){#plano,#ayuda{display:none}#texto{padding:12px 16px}#texto h2{font-size:1.4em}#pie{padding:6px 10px 8px;gap:6px}#pie button{min-height:46px;padding:4px 8px}#voz{min-height:44px!important}header{padding:4px 10px}header button{min-height:44px;padding:4px 12px}#mandos button{height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" inert>
+  <header>
+    <strong id="titulo">Templo de instrucción</strong>
+    <button id="bInicio">Inicio</button>
+    <button id="bLista">Estaciones</button>
+    <button id="bMenos" aria-label="Letra más chica">A−</button>
+    <button id="bMas" aria-label="Letra más grande">A+</button>
+  </header>
+  <section id="escena" aria-label="Modelo tridimensional del templo">
+    <canvas id="lienzo" role="img" aria-label="Templo masónico en tres dimensiones"></canvas>
+    <div id="rotulos" aria-hidden="true"></div>
+    <div id="ayuda">Arrastre con el dedo o el ratón para mirar alrededor</div>
+    <div id="lleva" hidden></div>
+    <div id="plano" aria-hidden="true"><svg viewBox="0 0 100 172"><text x="50" y="13" text-anchor="middle" font-size="13" font-weight="700" fill="#111a36">Oriente</text><rect x="18" y="19" width="64" height="32" fill="#c0142f"/><rect x="18" y="51" width="64" height="96" fill="#fff"/><path d="M18 51h64v96H18z" fill="none" stroke="#111a36" stroke-width="3"/><path d="M18 19h64v32H18z" fill="none" stroke="#111a36" stroke-width="3"/><rect x="45" y="78" width="10" height="10" fill="#c8912a"/><circle cx="40" cy="131" r="3.4" fill="#a9702f"/><circle cx="60" cy="131" r="3.4" fill="#a9702f"/><path d="M43 147h14" stroke="#fff" stroke-width="5"/><text x="50" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#111a36">Occidente</text><text x="8" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#111a36">N</text><text x="92" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#111a36">S</text><g id="aqui"><path d="M0 0L-15 -26A30 30 0 0 1 15 -26Z" fill="#2464c4" opacity=".4"/><circle r="6.5" fill="#1d54ad" stroke="#fff" stroke-width="2.5"/></g></svg></div>
+    <div id="mandos"><button id="centrar">Centrar</button><button id="lejos" aria-label="Alejar">−</button><button id="cerca" aria-label="Acercar">+</button></div>
+  </section>
+  <section id="ficha" aria-label="Instrucción">
+    <div id="texto" tabindex="-1"></div>
+    <div id="pie"><button id="voz" aria-pressed="false">Escuchar</button><button id="ant">Anterior</button><button id="sig" class="pral">Siguiente</button></div>
+  </section>
+</div>
+
+<main id="inicio"><div>
+  <h1>Templo de instrucción</h1>
+  <p class="intro">Recorra un templo del Rito Escocés Antiguo y Aceptado y repase, paso a paso, el simbolismo de los tres primeros grados.</p>
+  <div id="grados"></div>
+  <div id="extra"><button id="bUso">Cómo se usa</button><button id="bFuentes">Fuentes y criterios</button><button id="bLetra">Letra más grande</button></div>
+</div></main>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div id="dlgC"></div></dialog>
+<div id="aviso" class="sr" aria-live="polite"></div>
+
+<script src="contenido.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="templo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
