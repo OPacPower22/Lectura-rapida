@@ -139,6 +139,10 @@ globalThis.GRADOS = {
       ['¿Qué simbolizan las tres antorchas del Ara?', ['Ciencia, Virtud y Fraternidad', 'Pasado, presente y futuro', 'Sol, Luna y estrellas'], 0, 'Son la Ciencia, la Virtud y la Fraternidad.'],
       ['¿Cuál es la insignia del Primer Vigilante?', ['La plomada', 'El nivel', 'La escuadra'], 1, 'El nivel, por la equidad. La plomada es del Segundo Vigilante y la escuadra, del Venerable Maestro.'],
       ['¿Qué dicen las tres gradas, de abajo hacia arriba?', ['Candor, Fuerza, Belleza', 'Fuerza, Belleza, Candor', 'Ciencia, Virtud, Fraternidad'], 1, 'Fuerza, Belleza y Candor.'],
+      ['¿Hacia dónde marcha el masón dentro del templo?', ['De Oriente a Occidente', 'De Occidente a Oriente', 'Del Norte al Sur'], 1, 'Va de Occidente, la oscuridad, hacia Oriente, la luz.'],
+      ['¿Qué simbolizan los cuadros del pavimento mosaico?', ['Los pares de opuestos, como el vicio y la virtud', 'Los meses del año', 'Los cargos de la logia'], 0, 'Son los pares de opuestos: el día y la noche, el vicio y la virtud, el éxito y el fracaso.'],
+      ['En este grado, ¿cómo están el compás y la escuadra?', ['El compás sobre la escuadra', 'Uno al lado de la otra', 'La escuadra sobre el compás'], 2, 'La escuadra está sobre el compás: el aprendiz sigue dominado por la materia.'],
+      ['¿Cómo lleva el aprendiz la solapa del mandil?', ['Caída', 'Levantada', 'Doblada hacia atrás'], 1, 'Levantada, para protegerse al desbastar la piedra.'],
     ],
   },
   2: {
@@ -218,6 +222,10 @@ globalThis.GRADOS = {
       ['¿Qué enseña el quinto viaje?', ['Que hay que descansar', 'Que el camino es corto', 'Que quien está ocioso retrocede'], 2, 'Se hace sin herramientas y al revés: sin trabajo se retrocede.'],
       ['¿Cuál es el escalón más alto del segundo tramo?', ['Filantropía', 'Valor', 'Inteligencia'], 0, 'El orden es Inteligencia, Rectitud, Valor, Prudencia y Filantropía.'],
       ['¿De qué es emblema la letra G?', ['De la fuerza física', 'Del genio del hombre, guiado por la razón', 'Del silencio'], 1, 'Es el genio del hombre, guiado por la razón.'],
+      ['¿Qué ciencia se estudia en el cuarto viaje?', ['La social: la historia y las leyes de los pueblos', 'La Astronomía', 'La Botánica'], 0, 'La ciencia social: la historia y las leyes de los pueblos.'],
+      ['¿De qué es emblema el compás en el segundo viaje?', ['De la fuerza', 'Del silencio', 'De la Lógica'], 2, 'De la Lógica, que distingue lo cierto de lo falso.'],
+      ['En este grado, ¿cómo están el compás y la escuadra?', ['El compás está todo debajo', 'Una pierna del compás está encima y la otra debajo', 'El compás está todo encima'], 1, 'Una pierna está encima y la otra debajo: el compañero va a mitad del camino.'],
+      ['¿Qué hace la Ciencia sin la Virtud?', ['Tiranos', 'Maestros', 'Filántropos'], 0, 'La Ciencia sin la Virtud hace tiranos.'],
     ],
   },
   3: {
@@ -312,6 +320,10 @@ globalThis.GRADOS = {
       ['¿Qué representa la acacia?', ['La inmortalidad', 'La riqueza', 'La disciplina'], 0, 'Por su verdor eterno.'],
       ['¿Qué hizo falta para levantar a Hiram?', ['Más fuerza', 'El Orden, que une la ciencia y la fuerza', 'Una palanca'], 1, 'Por separado, la ciencia y la fuerza no pudieron. El Orden las unió.'],
       ['¿Para qué usa el maestro la cuchara?', ['Para medir el tiempo', 'Para labrar la piedra bruta', 'Para perfeccionar la educación y perdonar con prudencia'], 2, 'Allana y perfecciona la obra, y suaviza los defectos entre hermanos.'],
+      ['¿Con qué recibió Hiram el golpe mortal, en la puerta de Oriente?', ['Con una regla', 'Con una escuadra', 'Con un mazo de hierro'], 2, 'Fue con un mazo de hierro, en la frente.'],
+      ['¿Cuáles son los tres deberes del maestro?', ['Enseñar al ignorante, desenmascarar al hipócrita y abatir al ambicioso', 'Medir, cortar y pulir la piedra', 'Callar, esperar y obedecer'], 0, 'Así lo dicen los letreros de luz de los tres tronos.'],
+      ['En este grado, ¿cómo están el compás y la escuadra?', ['La escuadra está sobre el compás', 'Las dos piernas del compás están sobre la escuadra', 'Solo una pierna del compás está encima'], 1, 'Las dos piernas del compás están encima: el Cielo regula a la Tierra.'],
+      ['¿Qué enseña el Fénix que brilla sobre la acacia?', ['Que la verdad renace, aunque quieran destruirla', 'Que el invierno no termina', 'Que la obra quedó sin acabar'], 0, 'El Fénix parece morir y revive sin cesar. Así renace la verdad.'],
     ],
   },
 };

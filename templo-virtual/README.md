@@ -10,4 +10,6 @@ Se abre `index.html` en el navegador; no requiere instalación ni internet.
 - `voz/`: narración grabada con voz sintética grave. Si cambia un texto de `contenido.js`, ejecute `voz/generar.py` (ahí se explica cómo); mientras tanto, ese texto lo lee la voz del dispositivo.
 - `vendor/` y `fuentes/`: Three.js r160 (MIT) y tipografías (OFL), con sus licencias.
 
-No contiene palabras, signos, toques, marchas ni baterías. La pregunta de acceso a 2.º y 3.er grado es solo un aviso: no protege el contenido.
+Cada grado termina con una evaluación de diez preguntas. Para entrar al siguiente hacen falta diez aciertos y las palabras sagrada y de pase de ese grado.
+
+No contiene palabras, signos, toques, marchas ni baterías. Las palabras que abren cada grado están en `app.js` solo como huellas (`LLAVES`, calculadas con `cifrar`). El candado cierra la página, no los archivos: quien abra el código puede leer los textos.

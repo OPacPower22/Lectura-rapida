@@ -1,4 +1,4 @@
-/* Interfaz: navegación, letra, voz, repaso y avisos. */
+/* Interfaz: navegación, letra, voz, evaluación, candado y avisos. */
 {
   const $ = (i) => document.getElementById(i);
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,17 +33,46 @@
   /* Ventanas */
   const abrir = (html) => { $('dlgC').innerHTML = html; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; $('dlgC').querySelectorAll('[data-cerrar]').forEach((b) => { b.onclick = () => $('dlg').close(); }); };
   const cierre = '<button class="pral" data-cerrar>Entendido</button>';
-  $('bUso').onclick = () => abrir(`<h2 id="dlgT">Cómo se usa</h2><ol><li>Elija su grado.</li><li>Lea la explicación, o toque «Escuchar».</li><li>Toque «Siguiente» para caminar a la próxima estación.</li><li>Para mirar alrededor, arrastre la imagen con el dedo o el ratón. Con «Centrar» vuelve a la vista inicial.</li><li>Si la letra le queda chica, toque «A+».</li><li>Al final hay un repaso de seis preguntas. Nadie más ve sus respuestas.</li></ol>${cierre}`);
+  $('bUso').onclick = () => abrir(`<h2 id="dlgT">Cómo se usa</h2><ol><li>Elija su grado.</li><li>Lea la explicación, o toque «Escuchar».</li><li>Toque «Siguiente» para caminar a la próxima estación.</li><li>Para mirar alrededor, arrastre la imagen con el dedo o el ratón. Con «Centrar» vuelve a la vista inicial.</li><li>Si la letra le queda chica, toque «A+».</li><li>Al final de cada grado hay una evaluación de diez preguntas. Puede repetirla cuantas veces quiera, y nadie más ve sus respuestas.</li><li>El siguiente grado se abre con diez aciertos y con las palabras sagrada y de pase de ese grado.</li></ol>${cierre}`);
   $('bFuentes').onclick = () => abrir(`<h2 id="dlgT">Fuentes y criterios</h2>
     <p>El recorrido sigue la liturgia de la Gran Logia Unida Mexicana, Gran Oriente de Veracruz. Si algo difiere de la que usa su taller, vale la de su taller.</p>
-    <h3>Qué no se incluye</h3><p>Por discreción, no aparecen palabras, signos, toques, marchas, baterías ni textos de juramentos, aunque la liturgia los contiene. Se comunican solo en logia.</p>
-    <h3>Qué no viene de la liturgia</h3><ul><li>El reparto de la regla en tres partes de ocho horas es una enseñanza tradicional.</li><li>La liturgia no dice qué antorcha del Ara es Ciencia, Virtud o Fraternidad. Se rotularon en ese orden solo para recordarlas.</li><li>La frase de la pared del cuarto de reflexiones es un ejemplo: la liturgia pide advertencias, pero no da el texto.</li><li>El ataúd del tercer grado se muestra al centro para que se vea mejor.</li><li>El dibujo del símbolo de Maestro interpreta la descripción escrita, que no trae imagen.</li><li>Las preguntas para reflexionar, el repaso y las animaciones son recursos didácticos.</li><li>La voz es sintética (modelo abierto Supertonic 3). No es la grabación de ninguna persona.</li></ul>
+    <h3>Qué no se incluye</h3><p>Por discreción, no aparecen palabras, signos, toques, marchas, baterías ni textos de juramentos, aunque la liturgia los contiene. Se comunican solo en logia. Las palabras que abren cada grado se comparan en forma cifrada: no están escritas en la página ni se guarda lo que usted teclea.</p>
+    <h3>Qué no viene de la liturgia</h3><ul><li>El reparto de la regla en tres partes de ocho horas es una enseñanza tradicional.</li><li>La liturgia no dice qué antorcha del Ara es Ciencia, Virtud o Fraternidad. Se rotularon en ese orden solo para recordarlas.</li><li>La frase de la pared del cuarto de reflexiones es un ejemplo: la liturgia pide advertencias, pero no da el texto.</li><li>El ataúd del tercer grado se muestra al centro para que se vea mejor.</li><li>El dibujo del símbolo de Maestro interpreta la descripción escrita, que no trae imagen.</li><li>Las preguntas para reflexionar, la evaluación y las animaciones son recursos didácticos.</li><li>La voz es sintética (modelo abierto Supertonic 3). No es la grabación de ninguna persona.</li></ul>
     <h3>Documentos consultados</h3><ul>${FUENTES.map(([t, u, d]) => `<li>${u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`}<br>${d}</li>`).join('')}</ul>${cierre}`);
 
-  $('grados').innerHTML = [1, 2, 3].map((g) => `<button data-g="${g}"><span>${GRADOS[g].orden}</span><b>${GRADOS[g].nombre}</b><span>${GRADOS[g].lema}</span></button>`).join('');
-  $('grados').onclick = (e) => { const g = +e.target.closest('button')?.dataset.g; if (!g) return; if (g === 1) return entrar(1);
-    abrir(`<h2 id="dlgT">Cámara de ${GRADOS[g].nombre}</h2><p>Esta instrucción es para hermanos que ya recibieron el ${GRADOS[g].orden.toLowerCase()}. ¿Es usted ${g === 2 ? 'compañero o maestro' : 'maestro'} masón?</p><p>Si aún no lo es, le conviene esperar. El grado se aprecia mejor cuando se vive primero en logia.</p><div class="fila"><button data-cerrar>No, regresar</button><button class="pral" id="siEntrar">Sí, entrar</button></div>`);
-    $('siEntrar').onclick = () => { $('dlg').close(); entrar(g); }; };
+  /* Candado: diez aciertos en el grado anterior, más las palabras del grado. LLAVES son huellas PBKDF2, nunca las palabras. */
+  const LLAVES = {2: {s: ['07c37750ce27e5c3a7d9c073', '0d5ac7188524207600c10c5b', '1d205226953558e34d2918f0', '1ecf68e02b1488caf438b8b1', '3fd13a1a08eabdd30b69d88f', '4137cc9d3239b250c08c4df8', '6c86c38820cc059cfb7933bb', '719135cf7155fa4b68610078', '8e6d52d188075d21d1a85d87', '9b07fc93a605081227c8575e', 'a1a835c94e1aa2f6445f21d1', 'b12ee2aadc34018b4a55f783', 'b3a242484404274d364b7b3d'], p: ['02357651a6e334f37d1f2697', '4443fc6c45d07a6471b4f56d', '49a8c47ccb90a3ba70ec95dd', '63fd8b73a37e704b6619dd36', 'cea65a63a50d886316c35079']}, 3: {s: ['0ce9a68f3ba025fcc76a7507', '2a2776a6674ef4d15938f88d', '348595ee1c1a9bc3fa05bc8f', '4c677eaef3e6289b0d9f2576', '52ef6437c3cad627aab10e85', '6c462db97d0f7dfb30b00fe6', 'a02675ab9717b1e56885d98d', 'a6ebb23a825ed854e694f06a', 'cd6cf12e220113f7760a9b9b', 'd2dfebc311bb27b429951c44', 'e197ef0872ca7dabd2387483', 'e77cc6f3527d46abd116227b', 'f038984ad84494d2b32dccc9'], p: ['6398ba22d3a26ea3f8e376e2', 'a15f34c201967b514653b274', 'a21bd3b6960289fdc41fecdc', 'c695851b2ad3ec48d6e02367']}};
+  const aptos = {}, abiertos = { 1: true };
+  const apto = (g) => aptos[g] || memoria.leer('apto' + g, false) === true;
+  const aprobar = (g) => { aptos[g] = true; memoria.guardar('apto' + g, true); };
+  const limpia = (s) => s.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '').replace(/H/g, '').replace(/(.)\1+/g, '$1');
+  const cifrar = async (g, tipo, s) => {
+    const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(limpia(s)), 'PBKDF2', false, ['deriveBits']);
+    const b = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode(`templo|${g}|${tipo}`), iterations: 150000 }, k, 96);
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  };
+  const pintarGrados = () => { $('grados').innerHTML = [1, 2, 3].map((g) => { const cerrado = g > 1 && !apto(g - 1); return `<button data-g="${g}"${cerrado ? ' class="cerrado"' : ''}><span>${GRADOS[g].orden}</span><b>${GRADOS[g].nombre}</b><span>${GRADOS[g].lema}</span>${g > 1 && !abiertos[g] ? `<span class="cand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="11" width="16" height="11" rx="2" fill="currentColor"/></svg>${cerrado ? `Requiere 10 en el ${GRADOS[g - 1].orden.toLowerCase()}` : 'Se abre con las palabras del grado'}</span>` : ''}</button>`; }).join(''); };
+  pintarGrados();
+  function llamar(g) {
+    if (g > 1 && !apto(g - 1)) {
+      const previo = GRADOS[g - 1].orden.toLowerCase();
+      abrir(`<h2 id="dlgT">${GRADOS[g].orden}: cerrado</h2><p>Para llegar aquí, primero responda bien las diez preguntas de la evaluación del ${previo}.</p><div class="fila"><button data-cerrar>Regresar</button><button class="pral" id="aEvaluar">Ir al ${previo}</button></div>`);
+      $('aEvaluar').onclick = () => { $('dlg').close(); llamar(g - 1); }; return;
+    }
+    if (abiertos[g]) return entrar(g);
+    abrir(`<h2 id="dlgT">¿Quién llama a la puerta?</h2><p>Para entrar al ${GRADOS[g].orden.toLowerCase()}, escriba las dos palabras del grado de ${GRADOS[g].nombre}.</p><form id="fPal" autocomplete="off"><label for="pS">Palabra sagrada</label><input id="pS" class="oculta" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><label for="pP">Palabra de pase</label><input id="pP" class="oculta" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" id="verPal" aria-pressed="false">Ver lo que escribo</button><p id="errPal" role="alert"></p><div class="fila"><button type="button" data-cerrar>Regresar</button><button class="pral" id="siEntrar">Entrar</button></div></form>`);
+    const S = $('pS'), P = $('pP'), err = $('errPal'); S.focus();
+    $('verPal').onclick = () => { const oculta = S.classList.toggle('oculta'); P.classList.toggle('oculta', oculta); $('verPal').textContent = oculta ? 'Ver lo que escribo' : 'Ocultar lo que escribo'; $('verPal').setAttribute('aria-pressed', !oculta); };
+    $('fPal').onsubmit = async (e) => {
+      e.preventDefault(); err.textContent = ''; if (!limpia(S.value) || !limpia(P.value)) { err.textContent = 'Escriba las dos palabras.'; (limpia(S.value) ? P : S).focus(); return; }
+      if (!globalThis.crypto?.subtle) { err.textContent = 'Este navegador no puede comprobar las palabras. Pruebe con otro más reciente.'; return; }
+      $('siEntrar').disabled = true; const [s, p] = await Promise.all([cifrar(g, 's', S.value), cifrar(g, 'p', P.value)]);
+      if (!S.isConnected || !$('dlg').open) return; $('siEntrar').disabled = false;
+      if (LLAVES[g].s.includes(s) && LLAVES[g].p.includes(p)) { abiertos[g] = true; $('dlg').close(); $('dlgC').innerHTML = ''; return entrar(g); }
+      err.textContent = 'Las palabras no son correctas. No puede pasar. Revíselas e intente de nuevo.'; S.focus();
+    };
+  }
+  $('grados').onclick = (e) => { const g = +e.target.closest('button')?.dataset.g; if (g) llamar(g); };
 
   /* Recorrido */
   function entrar(g) {
@@ -57,21 +86,41 @@
     callar(); quiz = null; const G = GRADOS[grado], P = G.pasos; n = Math.min(P.length - 1, Math.max(0, i)); const p = P[n]; guion = [[p.t, ...p.x, p.r].join('\n')]; if (!directo || n) memoria.guardar('paso' + grado, n);
     pintar(`<div id="cuenta">Estación ${n + 1} de ${P.length}</div><div id="avance"><i style="width:${(n + 1) / P.length * 100}%"></i></div><h2>${p.t}</h2>${p.x.map((s) => `<p>${s}</p>`).join('')}<div class="pregunta"><b>Para reflexionar</b><span>${p.r}</span></div>`);
     $('lleva').hidden = !p.lleva; $('lleva').textContent = p.lleva ? 'Lleva: ' + p.lleva.toLowerCase() : ''; $('lienzo').setAttribute('aria-label', 'Vista del templo: ' + p.t);
-    $('ant').disabled = !n; $('ant').textContent = 'Anterior'; $('sig').textContent = n === P.length - 1 ? 'Hacer el repaso' : 'Siguiente'; $('ayuda').hidden = !!templo && n > 1; $('plano').style.visibility = p.sala ? 'hidden' : '';
+    $('ant').disabled = !n; $('ant').textContent = 'Anterior'; $('sig').textContent = n === P.length - 1 ? 'Hacer la evaluación' : 'Siguiente'; $('ayuda').hidden = !!templo && n > 1; $('plano').style.visibility = p.sala ? 'hidden' : '';
     $('rotulos').innerHTML = ''; rotulos = (p.tags || []).map(([t, x, y, z]) => { const e = document.createElement('div'); e.className = 'rot'; e.textContent = t; e.style.visibility = 'hidden'; $('rotulos').append(e); return { e, x, y, z }; });
     templo?.ir(p, directo); $('aviso').textContent = `Estación ${n + 1}: ${p.t}`;
   }
+  function evaluar() {
+    const orden = GRADOS[grado].quiz.map((_, i) => i); for (let i = orden.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [orden[i], orden[k]] = [orden[k], orden[i]]; }
+    quiz = { i: 0, ok: 0, mal: [], orden }; pregunta();
+  }
+  function resultado() {
+    const T = quiz.orden.length, limpio = quiz.ok === T; quiz.limpio = limpio; memoria.guardar('paso' + grado, 0); if (limpio) aprobar(grado);
+    const juicio = limpio ? (grado < 3 ? 'Diez limpio. Ya puede llamar a la puerta del siguiente grado.' : 'Diez limpio. Ha completado la instrucción de los tres grados.') : quiz.ok >= 7 ? 'Va muy bien, pero necesita las diez. Repase las que falló.' : 'Recorra el templo otra vez, sin prisa, y vuelva a intentarlo.';
+    guion = [`${quiz.ok} de ${T} respuestas correctas.`, juicio, ...(quiz.mal.length ? ['Para repasar.', ...quiz.mal] : [])];
+    pintar(`<div id="cuenta">Evaluación terminada</div><h2>${quiz.ok} de ${T} respuestas correctas</h2><p>${juicio}</p>${quiz.mal.length ? `<div class="pregunta"><b>Para repasar</b>${quiz.mal.map((s) => `<p>${s}</p>`).join('')}</div>` : ''}`);
+    $('ant').disabled = $('sig').disabled = false; $('ant').textContent = limpio ? 'Volver al inicio' : 'Volver al templo'; $('sig').textContent = !limpio || grado === 3 ? 'Repetir la evaluación' : `Pasar al ${GRADOS[grado + 1].orden.toLowerCase()}`;
+  }
   function pregunta() {
-    callar(); const Q = GRADOS[grado].quiz; $('lleva').hidden = true;
-    if (quiz.i >= Q.length) { memoria.guardar('paso' + grado, 0); const juicio = quiz.ok === Q.length ? 'Excelente. Tiene firmes los símbolos de este grado.' : quiz.ok >= 4 ? 'Buen trabajo. Repase con calma las que falló.' : 'Vale la pena recorrer el templo otra vez, sin prisa.'; guion = [`${quiz.ok} de ${Q.length} respuestas correctas.`, juicio, ...(quiz.mal.length ? ['Para repasar.', ...quiz.mal] : [])]; pintar(`<div id="cuenta">Repaso terminado</div><h2>${quiz.ok} de ${Q.length} respuestas correctas</h2><p>${juicio}</p>${quiz.mal.length ? `<div class="pregunta"><b>Para repasar</b>${quiz.mal.map((s) => `<p>${s}</p>`).join('')}</div>` : ''}`); $('ant').disabled = false; $('ant').textContent = 'Repetir repaso'; $('sig').textContent = 'Volver al inicio'; $('sig').disabled = false; return; }
-    const [q, o, c, ex] = Q[quiz.i]; quiz.lista = false; guion = [[q, ...o].join('\n')];
-    pintar(`<div id="cuenta">Repaso: pregunta ${quiz.i + 1} de ${Q.length}</div><div id="avance"><i style="width:${(quiz.i + 1) / Q.length * 100}%"></i></div><h2>${q}</h2><div>${o.map((s, k) => `<button class="op" data-k="${k}">${s}</button>`).join('')}</div><p id="resp" aria-live="polite"></p>`);
-    $('ant').disabled = false; $('ant').textContent = 'Salir del repaso'; $('sig').textContent = 'Siguiente'; $('sig').disabled = true;
+    callar(); $('lleva').hidden = true; const T = quiz.orden.length; if (quiz.i >= T) return resultado();
+    const [q, o, c, ex] = GRADOS[grado].quiz[quiz.orden[quiz.i]]; guion = [[q, ...o].join('\n')];
+    pintar(`<div id="cuenta">Evaluación: pregunta ${quiz.i + 1} de ${T}</div><div id="avance"><i style="width:${(quiz.i + 1) / T * 100}%"></i></div><h2>${q}</h2><div>${o.map((s, k) => `<button class="op" data-k="${k}">${s}</button>`).join('')}</div><p id="resp" aria-live="polite"></p>`);
+    $('ant').disabled = false; $('ant').textContent = 'Salir de la evaluación'; $('sig').textContent = quiz.i === T - 1 ? 'Ver resultado' : 'Siguiente'; $('sig').disabled = true;
     $('texto').querySelectorAll('.op').forEach((b) => { b.onclick = () => { const k = +b.dataset.k, bien = k === c; callar(); guion = [bien ? 'Correcto.' : 'No es esa.', ex]; $('texto').querySelectorAll('.op').forEach((x) => { x.disabled = true; if (+x.dataset.k === c) x.classList.add('bien'); }); if (!bien) b.classList.add('mal'); if (bien) quiz.ok++; else quiz.mal.push(ex); $('resp').textContent = (bien ? 'Correcto. ' : 'No es esa. ') + ex; $('sig').disabled = false; $('sig').focus({ preventScroll: true }); $('resp').scrollIntoView({ block: 'nearest' }); }; });
   }
-  const inicio = () => { callar(); enInicio = true; quiz = null; rotulos = []; $('rotulos').innerHTML = ''; $('app').inert = true; $('inicio').hidden = false; document.body.classList.remove('g3'); $('sig').disabled = false; templo?.ponerGrado(1); portada(); medir(); $('grados').firstElementChild.focus(); };
-  $('sig').onclick = () => { if (quiz) { if (quiz.i >= GRADOS[grado].quiz.length) return inicio(); quiz.i++; return pregunta(); } if (n === GRADOS[grado].pasos.length - 1) { quiz = { i: 0, ok: 0, mal: [] }; return pregunta(); } mostrar(n + 1); };
-  $('ant').onclick = () => { if (quiz) { if (quiz.i >= GRADOS[grado].quiz.length) { quiz = { i: 0, ok: 0, mal: [] }; return pregunta(); } $('sig').disabled = false; return mostrar(n, true); } mostrar(n - 1); };
+  const inicio = () => { callar(); enInicio = true; quiz = null; rotulos = []; $('rotulos').innerHTML = ''; pintarGrados(); $('app').inert = true; $('inicio').hidden = false; document.body.classList.remove('g3'); $('sig').disabled = false; templo?.ponerGrado(1); portada(); medir(); $('grados').firstElementChild.focus(); };
+  $('sig').onclick = () => {
+    if (!quiz) return n === GRADOS[grado].pasos.length - 1 ? evaluar() : mostrar(n + 1);
+    if (quiz.i < quiz.orden.length) { quiz.i++; return pregunta(); }
+    if (quiz.limpio && grado < 3) return llamar(grado + 1);
+    evaluar();
+  };
+  $('ant').onclick = () => {
+    if (!quiz) return mostrar(n - 1);
+    if (quiz.i < quiz.orden.length) { $('sig').disabled = false; return mostrar(n, true); }
+    if (quiz.limpio) return inicio();
+    mostrar(0);
+  };
   $('bInicio').onclick = inicio;
   $('bLista').onclick = () => { abrir(`<h2 id="dlgT">Estaciones: ${GRADOS[grado].nombre}</h2><ol id="lista">${GRADOS[grado].pasos.map((p, i) => `<li><button data-i="${i}" ${i === n && !quiz ? 'aria-current="step"' : ''}>${i + 1}. ${p.t}</button></li>`).join('')}</ol><button data-cerrar>Cerrar</button>`); $('lista').onclick = (e) => { const b = e.target.closest('button'); if (b) { $('dlg').close(); $('sig').disabled = false; mostrar(+b.dataset.i); } }; $('lista').querySelector('[aria-current]')?.focus(); };
   addEventListener('keydown', (e) => { if (enInicio || $('dlg').open || quiz || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight' && n < GRADOS[grado].pasos.length - 1) mostrar(n + 1); else if (e.key === 'ArrowLeft' && n) mostrar(n - 1); });

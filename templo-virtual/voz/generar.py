@@ -29,11 +29,11 @@ def textos():
         r += ['\n'.join([p['t'], *p['x'], p['r']]) for p in g['pasos']]
         for q, op, _, ex in g['quiz']:
             r += ['\n'.join([q, *op]), ex]
-    r += ['Correcto.', 'No es esa.', 'Para repasar.'] + [f'{i} de 6 respuestas correctas.' for i in range(7)]
-    r += ['Excelente. Tiene firmes los símbolos de este grado.', 'Buen trabajo. Repase con calma las que falló.', 'Vale la pena recorrer el templo otra vez, sin prisa.']
+    r += ['Correcto.', 'No es esa.', 'Para repasar.'] + [f'{i} de 10 respuestas correctas.' for i in range(11)]
+    r += ['Diez limpio. Ya puede llamar a la puerta del siguiente grado.', 'Diez limpio. Ha completado la instrucción de los tres grados.', 'Va muy bien, pero necesita las diez. Repase las que falló.', 'Recorra el templo otra vez, sin prisa, y vuelva a intentarlo.']
     return list(dict.fromkeys(r))
 
-NUM = {'0': 'cero', '1': 'una', '2': 'dos', '3': 'tres', '4': 'cuatro', '5': 'cinco', '6': 'seis', '24': 'veinticuatro', '45': 'cuarenta y cinco'}
+NUM = {'0': 'cero', '1': 'una', '2': 'dos', '3': 'tres', '4': 'cuatro', '5': 'cinco', '6': 'seis', '7': 'siete', '8': 'ocho', '9': 'nueve', '10': 'diez', '24': 'veinticuatro', '45': 'cuarenta y cinco'}
 
 def pronunciar(s):
     s = re.sub(r'[«»]', '', s).replace('Hiram II', 'Hiram Segundo')
